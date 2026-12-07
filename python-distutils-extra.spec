@@ -1,6 +1,6 @@
 Name:		python-distutils-extra
 Version:	2.39
-Release:	7
+Release:	8
 Summary:	Enhancements to the Python build system
 Group:		Development/Python
 License:	GPLv2+
@@ -8,6 +8,7 @@ URL:		https://launchpad.net/python-distutils-extra
 Source0:	https://launchpad.net/python-distutils-extra/trunk/2.38/+download/%{name}-%{version}.tar.gz
 
 BuildArch:	noarch
+BuildRequires:	pkgconfig(python)
 BuildRequires:	python-setuptools
 
 %rename		python3-distutils-extra
@@ -16,54 +17,24 @@ BuildRequires:	python-setuptools
 python-distutils-extra allows you to easily integrate gettext, themed icons
 and GNOME documentation into your build and installation process.
 
-
-%package -n python2-distutils-extra
-Summary: Enhancements to the Python 2 build system
-Group: Development/Python
-Provides: python2-distutils-extra = %{version}-%{release}
-BuildRequires:  python2dist(setuptools)
-BuildRequires:  python2-devel
-
-
-%description -n python2-distutils-extra
-python3-distutils-extra allows you to easily integrate gettext, themed icons
-and GNOME documentation into your build and installation process.
-
 %prep
 %setup -q -c
-mv %{name}-%{version} python2
-cp -r python2 python3
+mv %{name}-%{version} python3
 
 %build
-pushd python2
-%__python2 ./setup.py build
-popd
-
 pushd python3
-%__python3 ./setup.py build
+python ./setup.py build
 popd
 
 %install
-pushd python2
-%__python2 setup.py install --root=%{buildroot}
-popd
-chmod a+x %{buildroot}%{python2_sitelib}/DistUtilsExtra/command/build_extra.py
-
 pushd python3
-%__python3 setup.py install --root=%{buildroot}
+python setup.py install --root=%{buildroot}
 popd
-
-
 
 %files
 %doc python3/doc/*
 %{python_sitelib}/DistUtilsExtra/
 %{python_sitelib}/python_distutils_extra*.egg-info
-
-%files -n python2-distutils-extra
-%doc python2/doc/*
-%{python2_sitelib}/DistUtilsExtra/
-%{python2_sitelib}/python_distutils_extra*.egg-info
 
 
 %changelog
